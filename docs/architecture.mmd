@@ -1,0 +1,28 @@
+flowchart LR
+  telemetry[("Sensor Telemetry")]
+  preprocess["Preprocessing"]
+  ml_risk["ML Risk Model"]
+  iso_forest["Isolation Forest"]
+  shap_xai{"SHAP Explainability"}
+  flask_api["Flask REST API"]
+  audit_ui[("Live Audit Dashboard")]
+  telemetry -->|signals| preprocess
+  preprocess -->|features| ml_risk
+  preprocess -.->|anomaly check| iso_forest
+  ml_risk -->|risk score| shap_xai
+  iso_forest -.->|outlier flag| shap_xai
+  shap_xai -->|drivers| flask_api
+  flask_api -->|JSON alerts| audit_ui
+  classDef start fill:#064E3B,stroke:#10B981,color:#F8FAFC;
+  classDef process fill:#172554,stroke:#3B82F6,color:#F8FAFC;
+  classDef decision fill:#1E1B4B,stroke:#6366F1,color:#F8FAFC;
+  classDef data fill:#451A03,stroke:#F59E0B,color:#F8FAFC;
+  classDef error fill:#450A0A,stroke:#EF4444,color:#F8FAFC;
+  classDef output fill:#042F2E,stroke:#14B8A6,color:#F8FAFC;
+  class telemetry data;
+  class preprocess process;
+  class ml_risk process;
+  class iso_forest error;
+  class shap_xai decision;
+  class flask_api process;
+  class audit_ui output;

@@ -1,0 +1,23 @@
+{
+  "id": "medical-equipment-failure",
+  "title": "Medical Equipment Failure Predictor — Healthcare XAI",
+  "subtitle": "Explainable ML risk prediction + Isolation Forest anomaly detection + Flask audit dashboard",
+  "nodes": [
+    { "id": "telemetry", "label": "Sensor Telemetry", "type": "data", "layer": 0, "description": "Operational biomedical device telemetry streams (usage hours, temperature, voltage, error logs).", "tech": "JSON · CSV", "module": "telemetry_loader.py" },
+    { "id": "preprocess", "label": "Preprocessing", "type": "process", "layer": 1, "description": "Handles missing sensor readings, feature scaling, and rolling degradation indicators.", "tech": "Pandas · Scikit-learn", "module": "preprocess.py" },
+    { "id": "ml_risk", "label": "ML Risk Model", "type": "process", "layer": 2, "description": "Supervised failure-risk classifier estimating probability of imminent equipment downtime.", "tech": "Scikit-learn", "module": "risk_model.py" },
+    { "id": "iso_forest", "label": "Isolation Forest", "type": "error", "layer": 2, "description": "Unsupervised anomaly detector flagging unusual sensor drift and outlier operating regimes.", "tech": "Isolation Forest", "module": "anomaly.py" },
+    { "id": "shap_xai", "label": "SHAP Explainability", "type": "decision", "layer": 3, "description": "Computes feature-level risk drivers so maintenance teams understand why alerts trigger.", "tech": "SHAP · XAI", "module": "explainer.py" },
+    { "id": "flask_api", "label": "Flask REST API", "type": "process", "layer": 4, "description": "Serves real-time inference, SHAP explanations, and auditable approval ticket endpoints.", "tech": "Python · Flask", "module": "app.py" },
+    { "id": "audit_ui", "label": "Live Audit Dashboard", "type": "output", "layer": 5, "description": "Responsive JS dashboard for triage alerts, SHAP visuals, and human-approved tickets.", "tech": "HTML · CSS · JS", "module": "static/dashboard.js" }
+  ],
+  "edges": [
+    { "from": "telemetry", "to": "preprocess", "label": "signals" },
+    { "from": "preprocess", "to": "ml_risk", "label": "features" },
+    { "from": "preprocess", "to": "iso_forest", "label": "anomaly check", "kind": "error" },
+    { "from": "ml_risk", "to": "shap_xai", "label": "risk score" },
+    { "from": "iso_forest", "to": "shap_xai", "label": "outlier flag", "kind": "error" },
+    { "from": "shap_xai", "to": "flask_api", "label": "drivers" },
+    { "from": "flask_api", "to": "audit_ui", "label": "JSON alerts" }
+  ]
+}

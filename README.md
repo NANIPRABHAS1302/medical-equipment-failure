@@ -266,3 +266,8 @@ See `docs/LIMITATIONS.md` for the complete limitations statement.
 
 **Last Updated:** 2026-08-20
 **Status:** Phase 0 - Data Acquisition & Inspection
+
+## System Architecture
+
+<p align="center"><img src="docs/architecture.svg" width="100%" alt="Animated architecture"/></p>
+
