@@ -1,124 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1305" height="396" viewBox="0 0 1305 396" role="img" aria-label="Medical Equipment Failure Predictor — Healthcare XAI">
-  <style>
-    .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
-    .title { font: 700 16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f8fafc; }
-    .sub { font: 500 11.5px 'Fira Code', ui-monospace, monospace; fill: #94a3b8; }
-    .nlbl { font: 700 11.5px 'Inter', -apple-system, sans-serif; fill: #f8fafc; text-anchor: middle; }
-    .ntech { font: 500 9.5px 'Fira Code', ui-monospace, monospace; fill: #cbd5e1; text-anchor: middle; }
-    .elbl { font: 500 10px 'Fira Code', ui-monospace, monospace; fill: #94a3b8; text-anchor: middle; }
-    .flow { animation: dash 1.5s linear infinite; }
-    .nshape { animation: glow 4.5s ease-in-out infinite; }
-    @keyframes dash { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
-    @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 0px rgba(239,68,68,0)); } 50% { filter: drop-shadow(0 0 8px rgba(239,68,68,0.55)); } }
-    @media (prefers-reduced-motion: reduce) { .flow, .nshape { animation: none; } }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="402" viewBox="0 0 1112 402" role="img" aria-labelledby="advArchTitle advArchDesc">
+  <title id="advArchTitle">Medical Equipment Failure Predictor — Predictive Maintenance Architecture</title>
+  <desc id="advArchDesc">Clinical Telemetry Stream · Lag Preprocessor · RF + Gradient Boosting Ensemble · Flask REST API (Research Prototype Only)</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
-    </marker>
-    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#DC2626"/>
-      <stop offset="50%" stop-color="#EF4444"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2A2A"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
+    <marker id="arrowData" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowAlert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FF2A2A"/>
+    </marker>
+    <marker id="arrowOutput" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10B981"/>
+    </marker>
+    <style>
+      .title { font: 800 17px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #F8FAFC; letter-spacing: 0.4px; }
+      .sub { font: 500 11.5px 'Fira Code', 'Consolas', monospace; fill: #94A3B8; }
+      .lane-title { font: 700 10px 'Fira Code', 'Consolas', monospace; fill: #E2E8F0; letter-spacing: 0.9px; }
+      .node-title { font: 700 11.5px 'Segoe UI', system-ui, sans-serif; fill: #F8FAFC; text-anchor: middle; }
+      .node-tech { font: 700 9.5px 'Fira Code', 'Consolas', monospace; fill: #E2E8F0; text-anchor: middle; }
+      .node-metric { font: 500 9.5px 'Fira Code', 'Consolas', monospace; fill: #94A3B8; text-anchor: middle; }
+      .edge-pill { font: 700 9px 'Fira Code', 'Consolas', monospace; text-anchor: middle; }
+      .legend { font: 600 10px 'Fira Code', 'Consolas', monospace; fill: #94A3B8; }
+      .edge-flow { animation: flowDash 1.4s linear infinite; }
+      .node-card { animation: cardPulse 4.6s ease-in-out infinite; }
+      @keyframes flowDash { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+      @keyframes cardPulse { 0%, 100% { stroke-opacity: 0.72; } 50% { stroke-opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .edge-flow, .node-card { animation: none; } }
+    </style>
   </defs>
-  <rect x="1" y="1" width="1303" height="394" rx="14" class="bg"/>
-  <rect x="1" y="1" width="1303" height="4" rx="2" fill="url(#accentBar)"/>
-  <text x="24" y="32" class="title">Medical Equipment Failure Predictor — Healthcare XAI</text>
-  <text x="24" y="50" class="sub">Explainable ML risk prediction + Isolation Forest anomaly detection + Flask audit dashboard</text>
+
+  <rect x="1" y="1" width="1110" height="400" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1110" height="4" rx="2" fill="url(#topBar)"/>
+
+  <!-- Header -->
+  <text x="24" y="33" class="title">Medical Equipment Failure Predictor — Predictive Maintenance Architecture</text>
+  <text x="24" y="53" class="sub">Clinical Telemetry Stream · Lag Preprocessor · RF + Gradient Boosting Ensemble · Flask REST API (Research Prototype Only)</text>
+
+  <!-- Swimlanes, Nodes, Animated Edges -->
   
     <g>
-      <path d="M 195 210 L 250 210" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-0" class="flow" d="M 195 210 L 250 210" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#38BDF8">
-        <animateMotion dur="2.20s" begin="0.00s" repeatCount="indefinite" path="M 195 210 L 250 210"/>
-      </circle>
-      <text x="222.5" y="202" class="elbl">signals</text>
+      <rect x="24" y="74" width="248" height="284" rx="12" fill="#161B22" fill-opacity="0.72" stroke="#30363D" stroke-width="1.1" stroke-dasharray="5 4"/>
+      <rect x="34" y="83" width="228" height="24" rx="6" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="46" cy="95" r="3.5" fill="#38BDF8"/>
+      <text x="56" y="99" class="lane-title">TELEMETRY INGESTION</text>
     </g>
     <g>
-      <path d="M 410 210 L 423.75 210 Q 437.5 210 437.5 196.25 L 437.5 167.75 Q 437.5 154 451.25 154 L 465 154" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-1" class="flow" d="M 410 210 L 423.75 210 Q 437.5 210 437.5 196.25 L 437.5 167.75 Q 437.5 154 451.25 154 L 465 154" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#38BDF8">
-        <animateMotion dur="2.55s" begin="0.25s" repeatCount="indefinite" path="M 410 210 L 423.75 210 Q 437.5 210 437.5 196.25 L 437.5 167.75 Q 437.5 154 451.25 154 L 465 154"/>
-      </circle>
-      <text x="437.5" y="146" class="elbl">features</text>
+      <rect x="296" y="74" width="248" height="284" rx="12" fill="#161B22" fill-opacity="0.72" stroke="#30363D" stroke-width="1.1" stroke-dasharray="5 4"/>
+      <rect x="306" y="83" width="228" height="24" rx="6" fill="#0D1117" stroke="#818CF8" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="318" cy="95" r="3.5" fill="#818CF8"/>
+      <text x="328" y="99" class="lane-title">FEATURE PIPELINE</text>
     </g>
     <g>
-      <path d="M 410 210 L 423.75 210 Q 437.5 210 437.5 223.75 L 437.5 252.25 Q 437.5 266 451.25 266 L 465 266" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-2" class="flow" d="M 410 210 L 423.75 210 Q 437.5 210 437.5 223.75 L 437.5 252.25 Q 437.5 266 451.25 266 L 465 266" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#EF4444">
-        <animateMotion dur="2.90s" begin="0.50s" repeatCount="indefinite" path="M 410 210 L 423.75 210 Q 437.5 210 437.5 223.75 L 437.5 252.25 Q 437.5 266 451.25 266 L 465 266"/>
-      </circle>
-      <text x="437.5" y="202" class="elbl">anomaly check</text>
+      <rect x="568" y="74" width="248" height="284" rx="12" fill="#161B22" fill-opacity="0.72" stroke="#30363D" stroke-width="1.1" stroke-dasharray="5 4"/>
+      <rect x="578" y="83" width="228" height="24" rx="6" fill="#0D1117" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="590" cy="95" r="3.5" fill="#F59E0B"/>
+      <text x="600" y="99" class="lane-title">ENSEMBLE ML ENGINE</text>
     </g>
     <g>
-      <path d="M 625 154 L 645.5 154 Q 659.5 154 659.5 168 L 659.5 196 Q 659.5 210 673.5 210 L 694 210" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-3" class="flow" d="M 625 154 L 645.5 154 Q 659.5 154 659.5 168 L 659.5 196 Q 659.5 210 673.5 210 L 694 210" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#38BDF8">
-        <animateMotion dur="2.20s" begin="0.75s" repeatCount="indefinite" path="M 625 154 L 645.5 154 Q 659.5 154 659.5 168 L 659.5 196 Q 659.5 210 673.5 210 L 694 210"/>
-      </circle>
-      <text x="659.5" y="146" class="elbl">risk score</text>
-    </g>
-    <g>
-      <path d="M 625 266 L 645.5 266 Q 659.5 266 659.5 252 L 659.5 224 Q 659.5 210 673.5 210 L 694 210" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-4" class="flow" d="M 625 266 L 645.5 266 Q 659.5 266 659.5 252 L 659.5 224 Q 659.5 210 673.5 210 L 694 210" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#EF4444">
-        <animateMotion dur="2.55s" begin="1.00s" repeatCount="indefinite" path="M 625 266 L 645.5 266 Q 659.5 266 659.5 252 L 659.5 224 Q 659.5 210 673.5 210 L 694 210"/>
-      </circle>
-      <text x="659.5" y="202" class="elbl">outlier flag</text>
-    </g>
-    <g>
-      <path d="M 826 210 L 895 210" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-5" class="flow" d="M 826 210 L 895 210" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#38BDF8">
-        <animateMotion dur="2.90s" begin="1.25s" repeatCount="indefinite" path="M 826 210 L 895 210"/>
-      </circle>
-      <text x="860.5" y="202" class="elbl">drivers</text>
-    </g>
-    <g>
-      <path d="M 1055 210 L 1110 210" fill="none" stroke="#30363D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
-      <path id="edge-6" class="flow" d="M 1055 210 L 1110 210" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
-      <circle r="3.6" fill="#38BDF8">
-        <animateMotion dur="2.20s" begin="1.50s" repeatCount="indefinite" path="M 1055 210 L 1110 210"/>
-      </circle>
-      <text x="1082.5" y="202" class="elbl">JSON alerts</text>
+      <rect x="840" y="74" width="248" height="284" rx="12" fill="#161B22" fill-opacity="0.72" stroke="#30363D" stroke-width="1.1" stroke-dasharray="5 4"/>
+      <rect x="850" y="83" width="228" height="24" rx="6" fill="#0D1117" stroke="#10B981" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="862" cy="95" r="3.5" fill="#10B981"/>
+      <text x="872" y="99" class="lane-title">MONITORING &amp; ALERTS</text>
     </g>
   
     <g>
-      <rect x="35" y="182" width="160" height="56" rx="22" fill="#451A03" stroke="#F59E0B" stroke-width="2" class="nshape" style="animation-delay:0.00s"/>
-      <text x="115" y="211" class="nlbl"><tspan x="115" dy="0">Sensor Telemetry</tspan></text>
-      <text x="115" y="227" class="ntech">JSON · CSV</text>
+      <path d="M 256 235 L 312 235" fill="none" stroke="#263041" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowData)"/>
+      <path class="edge-flow" d="M 256 235 L 312 235" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <circle r="4" fill="#38BDF8" opacity="0.95">
+        <animateMotion dur="2.10s" begin="0.00s" repeatCount="indefinite" path="M 256 235 L 312 235"/>
+      </circle>
+      <rect x="232.2" y="214.0" width="103.6" height="17" rx="8.5" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="284.0" y="226.0" class="edge-pill" fill="#38BDF8">Telemetry JSON</text>
     </g>
     <g>
-      <rect x="250" y="182" width="160" height="56" rx="10" fill="#172554" stroke="#3B82F6" stroke-width="2" class="nshape" style="animation-delay:0.55s"/>
-      <text x="330" y="211" class="nlbl"><tspan x="330" dy="0">Preprocessing</tspan></text>
-      <text x="330" y="227" class="ntech">Pandas · Scikit-learn</text>
+      <path d="M 528 235 C 553.2 235, 558.8 178, 584 178" fill="none" stroke="#263041" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowData)"/>
+      <path class="edge-flow" d="M 528 235 C 553.2 235, 558.8 178, 584 178" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <circle r="4" fill="#38BDF8" opacity="0.95">
+        <animateMotion dur="2.45s" begin="0.28s" repeatCount="indefinite" path="M 528 235 C 553.2 235, 558.8 178, 584 178"/>
+      </circle>
+      <rect x="504.2" y="188.5" width="103.6" height="17" rx="8.5" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="556.0" y="200.5" class="edge-pill" fill="#38BDF8">Feature Vector</text>
     </g>
     <g>
-      <rect x="465" y="126" width="160" height="56" rx="10" fill="#172554" stroke="#3B82F6" stroke-width="2" class="nshape" style="animation-delay:1.10s"/>
-      <text x="545" y="155" class="nlbl"><tspan x="545" dy="0">ML Risk Model</tspan></text>
-      <text x="545" y="171" class="ntech">Scikit-learn</text>
+      <path d="M 692 222 L 692 248" fill="none" stroke="#263041" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowData)"/>
+      <path class="edge-flow" d="M 692 222 L 692 248" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <circle r="4" fill="#38BDF8" opacity="0.95">
+        <animateMotion dur="2.80s" begin="0.56s" repeatCount="indefinite" path="M 692 222 L 692 248"/>
+      </circle>
+      <rect x="653.0" y="225.0" width="78.0" height="17" rx="8.5" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="692.0" y="237.0" class="edge-pill" fill="#38BDF8">Risk Score</text>
     </g>
     <g>
-      <rect x="465" y="238" width="160" height="56" rx="10" fill="#450A0A" stroke="#EF4444" stroke-width="2" class="nshape" style="animation-delay:1.65s"/>
-      <text x="545" y="267" class="nlbl"><tspan x="545" dy="0">Isolation Forest</tspan></text>
-      <text x="545" y="283" class="ntech">Isolation Forest</text>
+      <path d="M 800 292 C 825.2 292, 830.8 178, 856 178" fill="none" stroke="#263041" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowOutput)"/>
+      <path class="edge-flow" d="M 800 292 C 825.2 292, 830.8 178, 856 178" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <circle r="4" fill="#10B981" opacity="0.95">
+        <animateMotion dur="2.10s" begin="0.84s" repeatCount="indefinite" path="M 800 292 C 825.2 292, 830.8 178, 856 178"/>
+      </circle>
+      <rect x="792.2" y="217.0" width="71.6" height="17" rx="8.5" fill="#0D1117" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="828.0" y="229.0" class="edge-pill" fill="#10B981">REST/JSON</text>
     </g>
     <g>
-      <polygon points="760,176 826,210 760,244 694,210" fill="#1E1B4B" stroke="#6366F1" stroke-width="2" class="nshape" style="animation-delay:2.20s"/>
-      <text x="760" y="204" class="nlbl"><tspan x="760" dy="0">SHAP</tspan><tspan x="760" dy="13">Explainability</tspan></text>
-      <text x="760" y="230" class="ntech">SHAP · XAI</text>
+      <path d="M 800 292 L 856 292" fill="none" stroke="#263041" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowAlert)"/>
+      <path class="edge-flow" d="M 800 292 L 856 292" fill="none" stroke="#FF2A2A" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <circle r="4" fill="#FF2A2A" opacity="0.95">
+        <animateMotion dur="2.45s" begin="1.12s" repeatCount="indefinite" path="M 800 292 L 856 292"/>
+      </circle>
+      <rect x="776.2" y="271.0" width="103.6" height="17" rx="8.5" fill="#0D1117" stroke="#FF2A2A" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="828.0" y="283.0" class="edge-pill" fill="#FF2A2A">Critical Alert</text>
+    </g>
+  
+    <g>
+      <rect x="40" y="191" width="216" height="88" rx="11" fill="#064E3B" stroke="#10B981" stroke-width="1.7" class="node-card" style="animation-delay:0.00s"/>
+      <rect x="41" y="192" width="214" height="3" rx="1.5" fill="#10B981" opacity="0.85"/>
+      <text x="148" y="212" class="node-title"><tspan x="148" dy="0">Clinical Device</tspan><tspan x="148" dy="13.5">Telemetry Stream</tspan></text>
+      <rect x="80.2" y="235" width="135.7" height="18" rx="9" fill="#0D1117" stroke="#10B981" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="148" y="247.5" class="node-tech">Sensor · Maint Logs</text>
+      <text x="148" y="268" class="node-metric">Usage · Temp · Voltage · Faults</text>
     </g>
     <g>
-      <rect x="895" y="182" width="160" height="56" rx="10" fill="#172554" stroke="#3B82F6" stroke-width="2" class="nshape" style="animation-delay:2.75s"/>
-      <text x="975" y="211" class="nlbl"><tspan x="975" dy="0">Flask REST API</tspan></text>
-      <text x="975" y="227" class="ntech">Python · Flask</text>
+      <rect x="312" y="191" width="216" height="88" rx="11" fill="#13203A" stroke="#38BDF8" stroke-width="1.7" class="node-card" style="animation-delay:0.45s"/>
+      <rect x="313" y="192" width="214" height="3" rx="1.5" fill="#38BDF8" opacity="0.85"/>
+      <text x="420" y="212" class="node-title"><tspan x="420" dy="0">Health Indicator &amp; Lag</tspan><tspan x="420" dy="13.5">Preprocessor</tspan></text>
+      <rect x="345.9" y="235" width="148.3" height="18" rx="9" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="420" y="247.5" class="node-tech">Pandas · Scikit-learn</text>
+      <text x="420" y="268" class="node-metric">Rolling degradation features</text>
     </g>
     <g>
-      <rect x="1110" y="182" width="160" height="56" rx="22" fill="#042F2E" stroke="#14B8A6" stroke-width="2" class="nshape" style="animation-delay:3.30s"/>
-      <text x="1190" y="211" class="nlbl"><tspan x="1190" dy="0">Live Audit Dashboard</tspan></text>
-      <text x="1190" y="227" class="ntech">HTML · CSS · JS</text>
+      <rect x="584" y="134" width="216" height="88" rx="11" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.7" class="node-card" style="animation-delay:0.90s"/>
+      <rect x="585" y="135" width="214" height="3" rx="1.5" fill="#818CF8" opacity="0.85"/>
+      <text x="692" y="155" class="node-title"><tspan x="692" dy="0">Random Forest + Gradient</tspan><tspan x="692" dy="13.5">Boosting Ensemble</tspan></text>
+      <rect x="633.6" y="178" width="116.8" height="18" rx="9" fill="#0D1117" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="692" y="190.5" class="node-tech">RF · GBDT · SHAP</text>
+      <text x="692" y="211" class="node-metric">Failure risk scoring</text>
     </g>
-  <text x="24" y="382" class="sub">Generated from architecture.json · Pure CSS/SMIL SVG (GitHub README compatible)</text>
+    <g>
+      <rect x="584" y="248" width="216" height="88" rx="11" fill="#13203A" stroke="#38BDF8" stroke-width="1.7" class="node-card" style="animation-delay:1.35s"/>
+      <rect x="585" y="249" width="214" height="3" rx="1.5" fill="#38BDF8" opacity="0.85"/>
+      <text x="692" y="269" class="node-title"><tspan x="692" dy="0">Flask REST API (POST</tspan><tspan x="692" dy="13.5">/predict)</tspan></text>
+      <rect x="639.9" y="292" width="104.2" height="18" rx="9" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="692" y="304.5" class="node-tech">Python · Flask</text>
+      <text x="692" y="325" class="node-metric">POST /predict · JSON risk payload</text>
+    </g>
+    <g>
+      <rect x="856" y="134" width="216" height="88" rx="11" fill="#042F2E" stroke="#10B981" stroke-width="1.7" class="node-card" style="animation-delay:1.80s"/>
+      <rect x="857" y="135" width="214" height="3" rx="1.5" fill="#10B981" opacity="0.85"/>
+      <text x="964" y="160" class="node-title"><tspan x="964" dy="0">JS Monitoring Dashboard</tspan></text>
+      <rect x="883.5" y="178" width="160.9" height="18" rx="9" fill="#0D1117" stroke="#10B981" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="964" y="190.5" class="node-tech">HTML · CSS · Vanilla JS</text>
+      <text x="964" y="211" class="node-metric">Real-time device health status</text>
+    </g>
+    <g>
+      <rect x="856" y="248" width="216" height="88" rx="11" fill="#3F0A0A" stroke="#FF2A2A" stroke-width="1.7" class="node-card" style="animation-delay:2.25s"/>
+      <rect x="857" y="249" width="214" height="3" rx="1.5" fill="#FF2A2A" opacity="0.85"/>
+      <text x="964" y="269" class="node-title"><tspan x="964" dy="0">Critical Maintenance</tspan><tspan x="964" dy="13.5">Alert Branch</tspan></text>
+      <rect x="902.5" y="292" width="123.1" height="18" rx="9" fill="#0D1117" stroke="#FF2A2A" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="964" y="304.5" class="node-tech">Threshold Trigger</text>
+      <text x="964" y="325" class="node-metric">High-risk maintenance escalation</text>
+    </g>
+
+  <!-- Legend Footer -->
+  <circle cx="28" cy="382" r="4" fill="#38BDF8"/>
+  <text x="38" y="386" class="legend">Data Flow</text>
+  <circle cx="122" cy="382" r="4" fill="#FF2A2A"/>
+  <text x="132" y="386" class="legend">Risk / Alert Branch</text>
+  <circle cx="272" cy="382" r="4" fill="#10B981"/>
+  <text x="282" y="386" class="legend">Verified Output</text>
+  <text x="1088" y="386" text-anchor="end" class="legend">Pure CSS/SMIL SVG · Auto-generated from architecture.json</text>
 </svg>

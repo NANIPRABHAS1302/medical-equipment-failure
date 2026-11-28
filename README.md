@@ -52,12 +52,67 @@ STREAMLIT DASHBOARD
 
 ---
 
-## Architecture
+<!-- ARCHITECTURE:START -->
+## System Architecture
 
-See: `MEDICAL_DEVICE_SAFETY_INTELLIGENCE_AGENT_PROJECT_BRAIN.md`
+> [!CAUTION]
+> **Medical Prototype Disclaimer:** *Research prototype only — not a certified medical device and not intended for clinical or medical advice.*
 
----
+<p align="center"><img src="docs/architecture.svg" width="100%" alt="Advanced System Architecture" /></p>
 
+<details>
+<summary>Developer Deep-Dive: Data Contracts &amp; Mermaid Spec</summary>
+
+### Component Data Contracts &amp; Failure Modes
+
+| Layer | Component | Input → Output | Failure / Fallback |
+|---|---|---|---|
+| Telemetry Ingestion | **Clinical Device Telemetry Stream** (`telemetry_loader.py`) | Raw sensor & log events -> Validated Telemetry JSON | Quarantines malformed packets and backfills timestamps from local queue |
+| Feature Pipeline | **Health Indicator & Lag Preprocessor** (`preprocess.py`) | Telemetry JSON -> Normalized Feature Vector | Applies median/forward-fill imputation when transient sensor gaps occur |
+| Ensemble ML Engine | **Random Forest + Gradient Boosting Ensemble** (`risk_model.py`) | Feature Vector -> Calibrated Risk Score + drivers | Falls back to deterministic threshold rules if model artifact is unavailable |
+| Ensemble ML Engine | **Flask REST API (POST /predict)** (`app.py`) | Risk Score -> Structured REST/JSON payload | Returns HTTP 400 with field-level schema diagnostics on invalid requests |
+| Monitoring & Alerts | **JS Monitoring Dashboard** (`static/dashboard.js`) | REST/JSON -> Real-time fleet health views | Displays last-known device snapshot with stale-telemetry indicator |
+| Monitoring & Alerts | **Critical Maintenance Alert Branch** (`alerts.py`) | Critical Alert -> Triage ticket & warning banner | Persists unacknowledged critical alerts to local audit log for manual review |
+
+### Mermaid Specification (`docs/architecture.mmd`)
+
+```mermaid
+flowchart LR
+  subgraph ingestion["Telemetry Ingestion"]
+    telemetry_stream["Clinical Device Telemetry Stream<br/>[Sensor · Maint Logs]<br/>Usage · Temp · Voltage · Faults"]
+  end
+  subgraph features["Feature Pipeline"]
+    lag_preprocessor["Health Indicator & Lag Preprocessor<br/>[Pandas · Scikit-learn]<br/>Rolling degradation features"]
+  end
+  subgraph ml_engine["Ensemble ML Engine"]
+    ensemble_ml{"Random Forest + Gradient Boosting Ensemble<br/>[RF · GBDT · SHAP]<br/>Failure risk scoring"}
+    flask_api["Flask REST API (POST /predict)<br/>[Python · Flask]<br/>POST /predict · JSON risk payload"]
+  end
+  subgraph monitoring["Monitoring & Alerts"]
+    monitoring_ui[("JS Monitoring Dashboard<br/>[HTML · CSS · Vanilla JS]<br/>Real-time device health status")]
+    critical_alert["Critical Maintenance Alert Branch<br/>[Threshold Trigger]<br/>High-risk maintenance escalation"]
+  end
+  telemetry_stream -->|"Telemetry JSON"| lag_preprocessor
+  lag_preprocessor -->|"Feature Vector"| ensemble_ml
+  ensemble_ml -->|"Risk Score"| flask_api
+  flask_api -->|"REST/JSON"| monitoring_ui
+  flask_api -.->|"Critical Alert"| critical_alert
+  classDef data fill:#3B1F06,stroke:#F59E0B,color:#F8FAFC;
+  classDef process fill:#13203A,stroke:#38BDF8,color:#F8FAFC;
+  classDef decision fill:#1E1B4B,stroke:#818CF8,color:#F8FAFC;
+  classDef error fill:#3F0A0A,stroke:#FF2A2A,color:#F8FAFC;
+  classDef output fill:#042F2E,stroke:#10B981,color:#F8FAFC;
+  classDef start fill:#064E3B,stroke:#10B981,color:#F8FAFC;
+  class telemetry_stream start;
+  class lag_preprocessor process;
+  class ensemble_ml decision;
+  class flask_api process;
+  class monitoring_ui output;
+  class critical_alert error;
+```
+
+</details>
+<!-- ARCHITECTURE:END -->
 ## Quick Start
 
 ### Phase 0: Data Acquisition & Inspection (CURRENT)
